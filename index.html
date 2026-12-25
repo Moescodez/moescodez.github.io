@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Moataz “Moe” Elsheikh</title>
+<meta name="description" content="Client-facing technologist, cybersecurity student and systems builder in South Florida. Builder of Arca, a local-first Python research and decision-support platform.">
+<meta name="theme-color" content="#14213c">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Moataz “Moe” Elsheikh">
+<meta property="og:description" content="I build systems, secure them, and explain them clearly. See Arca, a research platform that audits itself, and try its risk gate in your browser.">
+<meta property="og:url" content="https://moescodez.github.io/">
+<meta property="og:image" content="https://moescodez.github.io/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A city skyline at dusk in which each tower is a layer of Arca and each window is a test">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314213c'/%3E%3Cg fill='none' stroke='%23ffc48c' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 25 16 7l9 18M10.6 18.6h10.8'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+<style>
+:root{
+  color-scheme:dark;
+  --night:#0c1628;--deep:#14213c;--ink:#131b2b;--sun:#ffc48c;--coral:#ff8f6b;--apricot:#f6a772;--bay:#0d4650;--sand:#f9ecdc;
+  --pale:#f6efe6;--soft:#b9c2d3;--good:#8fdcc0;--bad:#ff9d8a;
+  --glass:rgba(255,255,255,.075);--edge:rgba(255,255,255,.2);
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+*,::before{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--night);color:var(--pale);font:17px/1.58 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:4px}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}
+ul,ol{list-style:none}
+h1,h2{font-stretch:118%;font-weight:750;line-height:1.04;letter-spacing:-.022em;text-wrap:balance}
+h2{font-size:clamp(31px,4.3vw,54px);max-width:19ch}
+h3{font-size:21px;line-height:1.25;font-weight:680;font-stretch:108%}
+p{text-wrap:pretty}
+code,.mono{font-family:var(--mono);font-size:.86em;overflow-wrap:anywhere}
+.band{position:relative;padding-block:clamp(68px,9vw,132px);padding-left:max(5vw,18px,env(safe-area-inset-left,0px));padding-right:max(5vw,18px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+.lede{font-size:clamp(18px,1.6vw,21px);line-height:1.52;max-width:60ch;margin-top:22px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px clamp(36px,6vw,96px);align-items:end}
+.top .lede{margin-top:0}
+.skip{position:absolute;left:12px;top:-60px;background:var(--sun);color:var(--ink);padding:10px 16px;z-index:20;border-radius:6px}
+.skip:focus{top:12px}
+
+/* navigation */
+.bar{position:fixed;inset:12px 0 auto;z-index:10;display:flex;justify-content:center;pointer-events:none;padding-inline:12px}
+.bar nav{pointer-events:auto;display:flex;border:1px solid var(--edge);border-radius:14px;background:rgba(19,28,49,.62);-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);padding:3px}
+.bar a{display:flex;align-items:center;min-height:44px;padding:0 17px;border-radius:11px;text-decoration:none;font-size:15px;font-weight:560;color:#fff}
+.bar a:hover{background:rgba(255,255,255,.13)}
+
+/* first screen: the skyline */
+.hero{position:relative;min-height:max(100svh,690px);display:flex;flex-direction:column;overflow:clip;isolation:isolate;
+  --c:min(1.46svh,14px,calc((100vw - 36px)/72));--water:158px;
+  background:linear-gradient(90deg,rgba(20,30,58,.62),rgba(20,30,58,.42) 28%,transparent 56%),linear-gradient(#14213c,#26375b 24%,#5d5470 47%,#b9686a 65%,#f08d66 79%,#ffc78d calc(100% - var(--water)),#7c4a59 calc(100% - var(--water)),#2c3150 calc(100% - 70px),var(--night))}
+.sun{position:absolute;z-index:-1;width:clamp(210px,31vw,430px);aspect-ratio:1;border-radius:50%;right:13vw;bottom:calc(var(--water) - 5vw);background:linear-gradient(#fff6df,#ffdca4 58%,#ffb676);box-shadow:0 0 130px 34px rgba(255,205,148,.42)}
+.sea{position:absolute;inset:auto 0 0;height:var(--water);z-index:-1;overflow:hidden;background:linear-gradient(#8a5160,#3a3654 48%,var(--night))}
+.sea::after{content:"";position:absolute;inset:0 0 auto auto;width:calc(26vw + clamp(210px,31vw,430px));height:100%;background:radial-gradient(50% 100% at 50% 0,rgba(255,208,156,.62),transparent)}
+.lights{animation:dusk 1.1s ease-out backwards}
+@keyframes dusk{from{opacity:.12}}
+.intro{padding:clamp(96px,14svh,150px) max(5vw,18px) 34px;width:100%;max-width:calc(1240px + 10vw);margin-inline:auto}
+h1{font-size:clamp(41px,7vw,96px);max-width:12.5ch;font-weight:780}
+.say{font-size:clamp(20px,2vw,27px);line-height:1.34;margin-top:22px;max-width:27ch;min-height:2.7em;font-weight:520}
+.say[dir=rtl]{font-family:"SF Arabic","Geeza Pro","Segoe UI",Tahoma,sans-serif;width:fit-content;text-align:start}
+.langs{display:flex;flex-wrap:wrap;gap:4px;margin:10px 0 0 -12px}
+.langs button{font:560 15px/1 inherit;font-family:inherit;color:#fff;background:none;border:0;min-height:44px;padding:0 12px;border-radius:10px;cursor:pointer;text-underline-offset:.45em}
+.langs button:hover{background:rgba(255,255,255,.12)}
+.langs [aria-pressed=true]{text-decoration:underline 2px var(--sun)}
+.where{margin-top:12px;font-size:16px;max-width:38ch;color:#f3e6dd}
+.city{margin:auto 0 0;padding-inline:max(5vw,18px);width:100%}
+.city ul{max-width:1240px;margin-inline:auto;display:flex;justify-content:flex-end;align-items:flex-end;gap:clamp(4px,1.1vw,16px);height:calc(var(--c)*36 + var(--water))}
+.city li{align-self:flex-end}
+.city a{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-width:36px;text-decoration:none;color:#fff}
+.tower{display:block;border:1px solid rgba(255,255,255,.42);border-bottom:0;border-radius:3px 3px 0 0;padding:calc(var(--c)*.5) calc(var(--c)*.4) 0;background:linear-gradient(105deg,rgba(255,255,255,.27),rgba(35,45,82,.44) 34%,rgba(22,30,60,.6));-webkit-backdrop-filter:blur(9px) saturate(135%);backdrop-filter:blur(9px) saturate(135%);transition:translate .25s}
+.city a:hover .tower,.city a:focus-visible .tower{background:linear-gradient(105deg,rgba(255,255,255,.4),rgba(60,60,100,.5) 40%,rgba(30,38,72,.6))}
+.tower svg{display:block}
+.name{height:var(--water);writing-mode:vertical-rl;align-self:stretch;display:flex;align-items:center;padding-top:11px;background:linear-gradient(rgba(20,28,56,.62),rgba(20,28,56,0) 92%);font-size:14px;line-height:1.2;font-weight:600;white-space:nowrap}
+.name b{font-weight:500;opacity:.8;margin-top:.5em;font-variant-numeric:tabular-nums}
+.key{position:absolute;left:max(5vw,18px);bottom:26px;font-size:15px;max-width:29ch;line-height:1.42;color:#f0e4dd}
+@media(max-width:1000px){.sun{width:clamp(170px,31vw,430px)}.key{position:static;order:1;padding:0 max(5vw,18px) 34px;max-width:46ch}.city{order:2}.hero{--water:150px}.intro{padding-bottom:12px}}
+@media(min-width:1001px){.hero{height:max(100svh,690px)}.city{position:absolute;inset:auto 0 0;pointer-events:none}.city a{pointer-events:auto}.intro{position:relative;z-index:1;pointer-events:none}.intro button,.intro .btn{pointer-events:auto}.key{left:max(5vw,calc(50vw - 620px))}}
+
+@media(min-width:1001px) and (max-height:830px){.intro{padding-top:84px}h1{font-size:min(7vw,11.4svh)}.say{margin-top:16px;min-height:0}.where{margin-top:6px;max-width:46ch}.key{bottom:16px}}@media(min-width:1240px) and (max-height:830px){.key{max-width:46ch}}
+
+/* Arca */
+.night{background:radial-gradient(900px 620px at 88% 24%,rgba(214,98,86,.3),transparent 70%),radial-gradient(800px 700px at 4% 74%,rgba(25,118,130,.36),transparent 70%),var(--night)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 28px}
+.facts dt{font-size:15.5px;line-height:1.42;color:var(--soft);max-width:24ch}
+.facts dd{font-size:clamp(34px,4.6vw,62px);line-height:1.05;font-weight:720;font-stretch:112%;letter-spacing:-.03em;color:var(--sun);font-variant-numeric:tabular-nums}
+.facts div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:8px}
+.note{font-size:15px;line-height:1.5;color:var(--soft);max-width:72ch;margin-top:26px}
+
+/* the gate */
+.lab{margin-top:clamp(76px,9vw,128px)}
+.glass{background:var(--glass);border:1px solid var(--edge);border-radius:20px;-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px)}
+.bench{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);margin-top:36px;overflow:hidden}
+.pane{padding:clamp(20px,2.6vw,34px)}
+.pane+.pane{border-left:1px solid var(--edge)}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.btn{font:600 15px/1.2 Archivo,Arial,sans-serif;min-height:44px;padding:8px 15px;border-radius:10px;border:1px solid var(--edge);background:rgba(255,255,255,.07);color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.btn:hover{background:rgba(255,255,255,.17)}
+.btn[aria-pressed=true]{background:#fff;color:var(--ink)}
+.go{background:var(--sun);color:var(--ink);border-color:var(--sun)}
+.go:hover{background:#ffd9b3}
+.ctl{display:grid;grid-template-columns:1fr auto;gap:0 12px;margin-top:15px;font-size:15.5px}
+.ctl output{font-family:var(--mono);font-size:14px;font-variant-numeric:tabular-nums}
+.ctl input{grid-column:1/-1;width:100%;height:32px;margin:0;accent-color:var(--sun);cursor:pointer}
+.tick{display:flex;gap:11px;align-items:center;min-height:44px;font-size:15.5px;cursor:pointer;margin:6px 0 12px}
+.tick input{width:20px;height:20px;accent-color:var(--sun);margin:0;flex:none}
+.steps li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:2px 11px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.steps li>span{font-weight:700;line-height:1.5}
+.steps b{font-weight:620}
+.steps small{grid-column:2;font-size:14.5px;line-height:1.42;color:var(--soft)}
+.steps .pass>span{color:var(--good)}
+.steps .fail{color:var(--bad)}.steps .fail small{color:#ffd0c5}
+.steps .skipd{opacity:.48}
+.verdict{font-size:clamp(25px,2.7vw,35px);line-height:1.1;font-weight:740;font-stretch:112%;margin-bottom:12px}
+.verdict.ok{color:var(--good)}.verdict.no{color:var(--bad)}
+.chain{border-top:1px solid var(--edge);grid-column:1/-1;padding:clamp(20px,2.6vw,34px)}
+.head{display:flex;flex-wrap:wrap;gap:14px 24px;justify-content:space-between;align-items:center}
+.head p{font-size:15.5px;color:var(--soft);max-width:62ch;margin-top:4px}
+.log{display:flex;gap:12px;margin-top:20px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.35) transparent}
+.log li{flex:0 0 236px;padding:13px 15px;border-radius:12px;background:rgba(9,16,31,.62);border:1px solid rgba(255,255,255,.16);font-size:14px;line-height:1.45}
+.log b{display:block;font-family:var(--mono);font-size:13px;overflow-wrap:anywhere}
+.log p{color:var(--soft);min-height:2.9em}
+.log code{display:block;font-size:13px}
+.log .broken{border-color:var(--bad);background:rgba(116,34,32,.5)}
+.log .broken code:last-child{color:var(--bad)}
+.state{font-size:16px;font-weight:600;margin-top:8px}
+.reset{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.reset label{flex-basis:100%;font-size:15px}
+.reset input{font:16px var(--mono);height:44px;border-radius:10px;border:1px solid var(--edge);background:rgba(9,16,31,.6);color:#fff;padding:0 12px;width:190px}
+[hidden]{display:none!important}
+
+/* layers */
+.layers{margin-top:42px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(30px,5vw,80px)}
+.layers article{display:grid;grid-template-columns:78px minmax(0,1fr);gap:0 20px;align-content:start;padding:26px 0 30px;border-top:1px solid var(--edge);scroll-margin-top:84px}
+.layers article:target h3{color:var(--sun)}
+.layers h3{font-size:25px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 14px;align-items:baseline}
+.layers h3 span{font-size:15px;font-weight:500;font-stretch:100%;color:var(--soft);white-space:nowrap}
+.layers article>*{grid-column:2}
+.mini{grid-column:1!important;grid-row:1/9;align-self:end;justify-self:center;border:1px solid rgba(255,255,255,.3);border-bottom:2px solid var(--sun);padding:3px 3px 0;background:rgba(255,255,255,.06)}
+.mini svg{display:block}
+.layers p{margin-top:10px;color:#dde2ec;max-width:60ch}
+.layers p+p{font-size:15px;color:var(--soft)}
+
+/* method */
+.day{background:var(--apricot);color:var(--ink)}
+.day :focus-visible,.sand :focus-visible{outline-color:var(--ink)}
+.path{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:46px;gap:0}
+.path li{padding:18px 20px 4px 0;border-top:4px solid var(--ink);position:relative}
+.path li::before{content:"";position:absolute;top:-11px;left:0;width:18px;height:18px;border-radius:50%;background:var(--ink)}
+.path li:last-child::before{background:var(--sand);border:4px solid var(--ink)}
+.path p{font-size:16px;line-height:1.48;margin-top:7px}
+.day .lede{max-width:64ch}
+
+/* the look-ahead demo */
+.cheat{margin-top:48px;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:28px clamp(28px,4vw,64px);align-items:center}
+.cheat svg{display:block;width:100%;height:340px;font:600 15px Archivo,Arial,sans-serif}
+.cheat h3{font-size:clamp(24px,2.4vw,31px);line-height:1.14}
+.cheat p{margin-top:12px}
+.cheat .ctl input{accent-color:var(--ink)}
+.score{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:baseline;margin-top:18px}
+.score dt{font-size:38px;line-height:1.1;font-weight:740;font-stretch:112%;font-variant-numeric:tabular-nums}
+.day .btn{background:var(--ink);border-color:var(--ink);margin-top:14px}.day .btn:hover{background:#2b3a58}
+
+/* security */
+.wire{margin:0;padding:18px;border-radius:12px;background:rgba(5,28,33,.72);font:14px/1.75 var(--mono);overflow-x:auto}
+.wire span{display:block;white-space:pre;padding:0 8px;border-radius:5px}
+.wire .hit{background:var(--bad);color:var(--ink);font-weight:700}
+.bay .btn[aria-pressed=true]{background:#fff;color:var(--ink)}
+.bay .bench{background:rgba(6,38,45,.45)}
+.bay .steps li{padding:7px 0}.bay .steps small{color:#cfe3e4}
+.bay{background:radial-gradient(1000px 560px at 100% 0,#17707a,transparent 72%),var(--bay)}
+.split{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(36px,6vw,96px);margin-top:44px}
+.tools div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:16px;align-items:baseline;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.22)}
+.tools dt{font-size:clamp(21px,2vw,27px);line-height:1.12;font-weight:700;font-stretch:114%;letter-spacing:-.015em}
+.tools dd{font-size:16px;line-height:1.42;color:#d2e8e8}
+.stack>*+*{margin-top:30px}
+.stack p{margin-top:8px;color:#dcecec}
+
+/* people */
+.sand{background:var(--sand);color:var(--ink)}
+.jobs{margin-top:44px}
+.jobs li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:4px clamp(20px,4vw,60px);padding:21px 0;border-top:1px solid rgba(19,27,43,.28)}
+.jobs h3{font-size:clamp(21px,2.1vw,27px)}
+.jobs p{max-width:58ch}
+.jobs p b{font-weight:640}
+.study{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px;margin-top:64px;padding-top:34px;border-top:4px solid var(--ink)}
+.study p{margin-top:7px}
+
+/* contact */
+.dawn{background:linear-gradient(var(--sand),#ffd6ad 42%,#f59f78 78%,#dd7768);color:var(--ink);padding-bottom:44px}
+.dawn .mail{display:inline-block;font-size:clamp(18.5px,4.5vw,58px);font-weight:740;font-stretch:112%;letter-spacing:-.025em;line-height:1.1;margin-top:30px;overflow-wrap:anywhere}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.links .btn{background:var(--ink);border-color:var(--ink)}
+.links .btn:hover{background:#2b3a58}
+footer{margin-top:clamp(70px,9vw,120px);font-size:15px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 40px}
+footer p{max-width:66ch}
+
+@media(max-width:900px){
+  .bench,.split,.layers,.top,.cheat{grid-template-columns:minmax(0,1fr)}
+  .pane+.pane{border-left:0;border-top:1px solid var(--edge)}
+  .path{grid-template-columns:minmax(0,1fr)}
+  .path li{border-top:0;border-left:4px solid var(--ink);padding:0 0 26px 24px}
+  .path li::before{top:3px;left:-11px}
+  .study{grid-template-columns:minmax(0,1fr);gap:26px}
+}
+@media(max-width:600px){
+  body{font-size:16.5px}
+  .bar a{padding:0 11px;font-size:14.5px}
+  .jobs li,.tools div{grid-template-columns:minmax(0,1fr);gap:3px}
+  .name{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media print{.bar,.lab{display:none}}
+#layers{background:radial-gradient(900px 700px at 100% 62%,rgba(214,98,86,.24),transparent 70%),radial-gradient(800px 700px at 0 60%,rgba(25,118,130,.28),transparent 70%),var(--night)}
+</style>
+</head>
+<body>
+<a class="skip" href="#arca">Skip to content</a>
+<header class="bar"><nav aria-label="Main"><a href="#arca">Arca</a><a href="#security">Security</a><a href="#people">People</a><a href="#contact">Contact</a></nav></header>
+
+<main>
+<section class="hero" aria-label="Introduction">
+  <div class="sun" aria-hidden="true"></div>
+  <div class="sea" id="sea" aria-hidden="true"></div>
+  <div class="intro">
+    <h1>Moataz “Moe” Elsheikh</h1>
+    <p class="say" id="say" aria-live="polite">I build systems, secure them, and explain them clearly.</p>
+    <div class="langs" id="langs" role="group" aria-label="Read that line in another language"></div>
+    <p class="where">Client-facing technologist and cybersecurity student in South Florida. Open to U.S. remote work.</p>
+    <div class="row" style="margin-top:20px"><a class="btn go" href="#gate">Try to beat the risk gate</a><a class="btn" href="#contact">Contact me</a></div>
+  </div>
+  <nav class="city" aria-label="Arca’s layers"><ul id="city"></ul></nav>
+  <p class="key">This skyline is Arca, my main project. Each tower is one layer. Each lit window is a test that passed in the last run, and a dark one was skipped.</p>
+</section>
+
+<section class="band night" id="arca">
+  <div class="wrap">
+    <div class="top"><div><h2>Arca is a research platform that checks its own work</h2>
+    <p class="lede" style="margin-top:22px">Arca is a local-first Python platform for financial research and decision support. It runs on one 8&nbsp;GB MacBook Air. It decides which data a study may see, records every experiment, replays history without looking ahead, and tests each proposed trade against written limits. It is paper-only: broker execution is switched off, and a person makes every decision.</p>
+    </div><dl class="facts">
+      <div><dt>automated test functions in the repository</dt><dd>4,298</dd></div>
+      <div><dt>entries in the hash-chained research ledger</dt><dd>2,525</dd></div>
+      <div><dt>experiments registered, failures included</dt><dd>931</dd></div>
+      <div><dt>commits since 31 May 2026</dt><dd>984</dd></div>
+    </dl></div>
+    <p class="note">Counted in the working repository on 24 December 2026. The 4,298 is how many test functions exist, not a pass count. The skyline covers the 955 tests for these eight layers: on 25 December 2026, 953 passed and 2 were skipped because they need a local network port that the test sandbox blocks. Built with AI-assisted engineering: changes are gated by tests, and each research trial needs my approval.</p>
+
+    <div class="lab" id="gate">
+      <div class="top"><h2>Try to get a bad order past the risk gate</h2>
+      <p class="lede">This is a browser version of Arca’s pre-trade gate, with the same checks in the same order and the same reason codes. You already hold 40 made-up DEMO shares at an average of $50.</p></div>
+      <div class="glass bench">
+        <div class="pane">
+          <div class="row" id="presets" role="group" aria-label="Example orders"></div>
+          <div class="row" style="margin-top:22px" role="group" aria-label="Side">
+            <button class="btn" id="buy" aria-pressed="true">Buy</button><button class="btn" id="sell" aria-pressed="false">Sell</button>
+          </div>
+          <div id="controls"></div>
+          <label class="tick" for="lag"><input type="checkbox" id="lag">The caller is working from an old copy of the ledger</label>
+          <button class="btn go" id="submit">Submit this order</button>
+        </div>
+        <div class="pane">
+          <p class="verdict" id="verdict"></p>
+          <ol class="steps" id="steps"></ol>
+          <div class="reset" id="reset" hidden>
+            <label for="word">The breaker needs a manual reset. Type <code>CONFIRM_RESET</code>.</label>
+            <input id="word" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="btn" id="doreset">Reset breaker</button>
+          </div>
+        </div>
+        <div class="chain">
+          <div class="head">
+            <div><h3>The event ledger</h3><p>Each entry stores the SHA-256 of the one before it. Edit any entry and the chain no longer adds up.</p></div>
+            <button class="btn" id="tamper">Tamper with entry 1</button>
+          </div>
+          <p class="state" id="state" role="status"></p>
+          <ol class="log" id="log" tabindex="0" aria-label="Ledger entries"></ol>
+        </div>
+      </div>
+      <p class="note">The dollar limits and prices are examples. The real gate also checks drawdown and concentration, counts unfilled approvals as exposure, and writes to disk under a file lock. Nothing you do here leaves your browser.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band night" id="layers" style="padding-top:0">
+  <div class="wrap">
+    <h2>Eight layers, each with one job</h2>
+    <div class="layers" id="list">
+      <article id="l-ledger" data-name="Ledger" data-tests="17" data-cols="3">
+        <h3>Experiment ledger</h3>
+        <p>An append-only registry of every hypothesis, outcome and correction. Each event carries the checksum of the one before it, so a quiet edit breaks the chain.</p>
+        <p>A study is registered with a hash of its rules, and a repeat of the same configuration is refused. <a href="https://github.com/Moescodez/arca/blob/main/src/research/experiment_registry.py">Read the code</a></p>
+      </article>
+      <article id="l-model" data-name="Local model" data-tests="12" data-cols="4">
+        <h3>Local language model</h3>
+        <p>An optional research assistant, Qwen 3.5 2B, served by Ollama on the same laptop. There is no cloud fallback. The model picks from seven allowed tools, and ordinary Python code does all the arithmetic.</p>
+        <p>Replies must match a JSON schema. The app caps context at 4,096 tokens and stops the runtime if it passes 3&nbsp;GB of memory. <a href="https://github.com/Moescodez/arca/blob/main/src/ai/local_provider.py">Read the code</a></p>
+      </article>
+      <article id="l-mcp" data-name="MCP server" data-tests="37" data-cols="4">
+        <h3>MCP server</h3>
+        <p>Twenty tools that let an AI client read research and run bounded backtests over standard input and output, with no network port and no API key.</p>
+        <p>No tool accepts a file path, a shell command, a query or a URL. <a href="https://github.com/Moescodez/arca/tree/main/src/arca_mcp">Read the code</a></p>
+      </article>
+      <article id="l-gate" data-name="Risk gate" data-tests="91" data-cols="5">
+        <h3>Risk gate</h3>
+        <p>Checks each proposed paper order against thirteen reason codes, from a stale quote to averaging down. A loss limit trips a breaker that only a person can reset.</p>
+        <p>Its state is rebuilt from an event log every time. If the log has been altered, the gate approves nothing.</p>
+      </article>
+      <article id="l-pine" data-name="Pine Script" data-tests="116" data-cols="6">
+        <h3>Pine Script tooling</h3>
+        <p>Chart studies for TradingView, including an indicator that scores every chart pattern it finds against an entry at a random time.</p>
+        <p>The tests translate the indicator’s own Pine code into Python and run it on synthetic prices. A separate checker flags code that could look ahead.</p>
+      </article>
+      <article id="l-replay" data-name="Replay" data-tests="127" data-cols="6">
+        <h3>Backtest replay</h3>
+        <p>One clock moves through historical minutes, and a strategy receives each bar only after it closes. Fees, slippage and unfilled orders are modelled.</p>
+        <p>An independent reference model checked the fills over thousands of random cases, and the suite caught all 13 bugs planted to test it. <a href="https://github.com/Moescodez/arca/blob/main/src/backtest/replay_engine.py">Read the code</a></p>
+      </article>
+      <article id="l-portal" data-name="Portal" data-tests="209" data-skipped="2" data-cols="8">
+        <h3>Command portal</h3>
+        <p>The local dashboard for research, risk and paper decisions, built on Python’s standard library and plain JavaScript. It has no web framework and no build step.</p>
+        <p>It answers only the computer it runs on, rejects proxied and rebound hosts, and guards its four write actions with origin checks, a session token and a strict content policy. <a href="https://github.com/Moescodez/arca/tree/main/src/portal">Read the code</a></p>
+      </article>
+      <article id="l-guard" data-name="Data guard" data-tests="346" data-cols="10">
+        <h3>Data guard</h3>
+        <p>Keeps evaluation data unseen. Every symbol maps to a family with sealed date windows, and a request that touches one is refused before a byte is fetched.</p>
+        <p>It knows that an index fund on a sealed day reveals the index too, and it rejects a symbol it cannot read. <a href="https://github.com/Moescodez/arca/blob/main/src/data_acquisition/protected.py">Read the code</a></p>
+      </article>
+    </div>
+    <p class="note">The <a href="https://github.com/Moescodez/arca">public Arca repository</a> is a curated snapshot from December 2026. The risk gate and some newer work are still in the private repository.</p>
+  </div>
+</section>
+
+<section class="band day" id="method">
+  <div class="wrap">
+    <div class="top"><h2>Most ideas fail, and Arca keeps the record</h2>
+    <p class="lede">A backtest is easy to fool, and the easiest person to fool is its author. Arca fixes the order of work so that a good-looking result has to survive the process first.</p></div>
+    <div class="cheat">
+      <svg id="race" role="img" aria-labelledby="racesay"></svg>
+      <div>
+        <h3>Same prices, same rule. One line can see the future.</h3>
+        <p>The rule buys when a bar closes higher. The prices are random, so there is nothing real to find. If the test lets the rule read a bar before it closes, it looks brilliant.</p>
+        <label class="ctl" for="cost"><span>Cost per trade</span><output id="costsay" for="cost"></output><input type="range" id="cost" min="0" max="0.3" step="0.02" value="0.06"></label>
+        <dl class="score"><dt id="peekwin"></dt><dd>of 200 random markets made money when the test could peek</dd><dt id="fairwin"></dt><dd>made money when it used finished bars only</dd></dl>
+        <button class="btn" id="again">Make 200 new markets</button>
+        <p class="note" id="racesay" style="color:inherit"></p>
+      </div>
+    </div>
+    <ol class="path">
+      <li><h3>Write it down</h3><p>State the idea and why it should work. Check the list of dead ends.</p></li>
+      <li><h3>Freeze the rules</h3><p>Hash the specification and register the trial before the price data is opened.</p></li>
+      <li><h3>Ask for data</h3><p>The guard allows only the dates and symbols the study may see.</p></li>
+      <li><h3>Replay it</h3><p>Run it once with costs, then compare it with random entries.</p></li>
+      <li><h3>Record the answer</h3><p>Pass or fail, the outcome joins the ledger. Failed ideas stay visible.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band bay" id="security">
+  <div class="wrap">
+    <div class="top"><h2>Send a hostile request to my dashboard</h2><p class="lede">Arca’s portal runs on my own computer, and any website I visit could try to talk to it. Pick an attacker and see which check stops the request.</p></div>
+    <div class="glass bench">
+      <div class="pane"><div class="row" id="foes" role="group" aria-label="Who is sending the request"></div><p id="foesay" style="margin:18px 0"></p><pre class="wire" id="wire" tabindex="0" aria-label="The request"></pre></div>
+      <div class="pane"><p class="verdict" id="wall" role="status"></p><ol class="steps" id="checks"></ol></div>
+    </div>
+    <p class="note" style="color:#d2e8e8">A model of the portal’s checks for a write request, in the order the server runs them. Names and values are examples, and no request is sent. <a href="https://github.com/Moescodez/arca/tree/main/src/portal">Read the portal code</a></p>
+    <h2 style="margin-top:clamp(70px,8vw,112px)">Security work, from the lab to the incident report</h2>
+    <div class="split">
+      <div>
+        <h3>Home lab</h3>
+        <p style="margin:8px 0 14px;max-width:54ch">Windows and Linux virtual machines in VirtualBox, where I can break things safely.</p>
+        <dl class="tools">
+          <div><dt>Nmap</dt><dd>Finding hosts, open ports and services</dd></div>
+          <div><dt>Wireshark</dt><dd>Reading network traffic packet by packet</dd></div>
+          <div><dt>Autopsy</dt><dd>Examining disk images for evidence</dd></div>
+          <div><dt>OpenSSL</dt><dd>Working with keys, certificates and hashes</dd></div>
+          <div><dt>TryHackMe</dt><dd>Practising attack and defence in guided rooms</dd></div>
+        </dl>
+      </div>
+      <div class="stack">
+        <div><h3>Windows 11 breach investigation</h3><p>A simulated compromise, worked as a digital forensics case and written up as an incident report.</p></div>
+        <div><h3>Scholarship autofill tool</h3><p>Fills in repetitive scholarship applications using a language model that runs locally through Ollama.</p></div>
+        <div><h3>iOS-to-Instagram video pipeline</h3><p>Automates the path from footage on an iPhone to Instagram’s Edits app.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band sand" id="people">
+  <div class="wrap">
+    <div class="top"><h2>I learned to explain things by working with people</h2>
+    <p class="lede">Hospitality, sales, operations and tech support, in South Florida, New York and Alexandria.</p></div>
+    <ul class="jobs">
+      <li><h3>Executive Board Member</h3><p><b>Association for Information Systems, FIU Chapter</b></p></li>
+      <li><h3>Lead Server and Client Relations Specialist</h3><p><b>INK Entertainment Group</b><br>Amal, in Coconut Grove and Las Olas.</p></li>
+      <li><h3>Former Restaurant Manager</h3><p><b>Il Cantuccio, New York City</b><br>Managed a team of eight and launched the second location.</p></li>
+      <li><h3>Former #1 Sales Representative</h3><p><b>Maxsip Telecom, New York City, 2021</b></p></li>
+      <li><h3>Former Information Technology Specialist (Volunteer)</h3><p><b>Bibliotheca Alexandrina, Alexandria, Egypt</b><br>Technical troubleshooting and digital literacy help in several languages.</p></li>
+    </ul>
+    <div class="study">
+      <div><h3>B.S. in Cybersecurity and Information Assurance</h3><p>Western Governors University, expected April 2027. Previously studied civil engineering.</p></div>
+      <div><h3>CompTIA A+</h3><p>Certified in hardware, operating systems, networking and support.</p></div>
+      <div><h3>Four languages</h3><p>English, <span lang="ar" dir="rtl">العربية</span>, <span lang="fr">français</span>, <span lang="es">español</span>.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band dawn" id="contact">
+  <div class="wrap">
+    <h2>Have a system to build, secure or explain?</h2>
+    <p class="lede">I’m in the Miami and Fort Lauderdale area, and open to remote work across the U.S.</p>
+    <a class="mail" href="mailto:Moatazelsheikkh@gmail.com">Moatazelsheikkh@gmail.com</a>
+    <div class="links"><a class="btn" href="https://www.linkedin.com/in/moatazskh">LinkedIn</a><a class="btn" href="https://github.com/Moescodez">GitHub</a><a class="btn" href="https://github.com/Moescodez/arca">Arca source</a></div>
+    <footer><p>Arca is a personal research project. Nothing here is investment advice or a claim about trading results.</p><p>© 2026 Moataz Elsheikh</p></footer>
+  </div>
+</section>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id), el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
+
+/* ---- one line, four languages ---- */
+const LINES=[['English','en','I build systems, secure them, and explain them clearly.'],
+  ['Español','es','Construyo sistemas, los protejo y los explico con claridad.'],
+  ['Français','fr','Je conçois des systèmes, je les sécurise et je les explique clairement.'],
+  ['العربية','ar','أبني الأنظمة، وأؤمّنها، وأشرحها بوضوح.']];
+for(const [label,lang,text] of LINES){
+  const b=el('button','',label);b.type='button';b.lang=lang;b.setAttribute('aria-pressed',lang==='en');
+  b.onclick=()=>{const s=$('say');s.textContent=text;s.lang=lang;s.dir=lang==='ar'?'rtl':'ltr';for(const x of $('langs').children)x.setAttribute('aria-pressed',x===b)};
+  $('langs').append(b);
+}
+
+/* ---- skyline: one window per collected test, read from the layer list; skipped tests stay dark ---- */
+const NS='http://www.w3.org/2000/svg',svgEl=(tag,at,text)=>{const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);if(text!=null)e.textContent=text;return e};
+for(const a of document.querySelectorAll('#list article')){
+  const n=+a.dataset.tests,cols=+a.dataset.cols,skip=+(a.dataset.skipped||0),rows=Math.ceil(n/cols),d=['','','',''];
+  for(let i=0;i<n;i++){const x=i%cols,y=rows-1-Math.floor(i/cols);d[i>=100&&i<100+skip?3:(i*7+x*5+y*3)%11%3]+=`M${x+.2} ${y+.18}h.6v.5h-.6z`}
+  const svg=document.createElementNS(NS,'svg');svg.setAttribute('viewBox',`0 0 ${cols} ${rows}`);svg.style.cssText=`width:calc(var(--c)*${cols});height:calc(var(--c)*${rows})`;svg.setAttribute('aria-hidden','true');
+  d.forEach((p,i)=>{const e=document.createElementNS(NS,'path');e.setAttribute('d',p);e.setAttribute('fill',['#ffe3b0','#ffc987','#fff4dc','#141c33'][i]);e.setAttribute('opacity',[.95,.72,1,.85][i]);svg.append(e)});svg.setAttribute('class','lights');svg.style.animationDelay=`${$('city').children.length*.13}s`;
+  const count=skip?`${n-skip} passed, ${skip} skipped`:`${n} passed`,li=el('li'),link=el('a'),t=el('span','tower'),nm=el('span','name',a.dataset.name+' ');
+  link.href='#'+a.id;link.setAttribute('aria-label',`${a.dataset.name}: ${count}`);nm.append(el('b','',n-skip));t.append(svg);link.append(t,nm);li.append(link);$('city').append(li);
+  a.querySelector('h3').append(el('span','',count));
+  const mini=el('div','mini'),copy=svg.cloneNode(true);copy.removeAttribute('class');copy.style.cssText=`width:${cols*7}px;height:${rows*7}px`;mini.setAttribute('aria-hidden','true');mini.append(copy);a.prepend(mini);
+}
+
+/* ---- SHA-256 (synchronous, so it also works from a local file) ---- */
+const PR=[];for(let n=2;PR.length<64;n++)if(PR.every(p=>n%p))PR.push(n);
+const frac=x=>((x-Math.floor(x))*4294967296)|0,K=PR.map(p=>frac(Math.cbrt(p))),H0=PR.slice(0,8).map(p=>frac(Math.sqrt(p)));
+function sha256(text){
+  const m=new TextEncoder().encode(text),len=((m.length+8>>6)+1)*64,b=new Uint8Array(len),v=new DataView(b.buffer);
+  b.set(m);b[m.length]=128;v.setUint32(len-4,m.length*8);
+  const h=[...H0],r=(x,n)=>x>>>n|x<<32-n;
+  for(let o=0;o<len;o+=64){
+    const w=[];for(let i=0;i<64;i++)w[i]=i<16?v.getInt32(o+i*4):(w[i-16]+(r(w[i-15],7)^r(w[i-15],18)^w[i-15]>>>3)+w[i-7]+(r(w[i-2],17)^r(w[i-2],19)^w[i-2]>>>10))|0;
+    let [a,c,d,e,f,g,j,k]=h;
+    for(let i=0;i<64;i++){const t1=(k+(r(f,6)^r(f,11)^r(f,25))+(f&g^~f&j)+K[i]+w[i])|0,t2=((r(a,2)^r(a,13)^r(a,22))+(a&c^a&d^c&d))|0;k=j;j=g;g=f;f=(e+t1)|0;e=d;d=c;c=a;a=(t1+t2)|0}
+    [a,c,d,e,f,g,j,k].forEach((x,i)=>h[i]=(h[i]+x)|0);
+  }
+  return h.map(x=>(x>>>0).toString(16).padStart(8,'0')).join('');
+}
+
+/* ---- the gate: check order and reason codes follow Arca's Python gate; the limits are examples ---- */
+const L={order:3000,position:4000,loss:500,spread:10,age:30}, HELD={qty:40,avg:50};
+const usd=x=>(x<0?'−$':'$')+Math.abs(x).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const STEPS=['Breaker','Fresh state','Loss limit','Quote','Long only','Size and averaging'];
+const REST=['Not tripped','The caller has the latest entry','The day is inside its loss limit','Recent, valid and tight','Not a short sale','Inside every size limit'];
+function evaluate(o,tripped){
+  const found=[],reduce=o.side==='SELL'&&o.qty<=HELD.qty,add=(step,code,why)=>found.push({step,code,why}),out=(reached,trip=false)=>({found,reached,trip,reduce});
+  if(tripped&&!reduce){add(0,'BREAKER_TRIPPED','New risk is refused until a person resets it.');return out(0)}
+  if(o.lag){add(1,'STALE_RISK_STATE','Read the ledger again, then decide again.');return out(1)}
+  const hit=o.pnl<=-L.loss;
+  if(hit&&!reduce){add(2,'DAILY_LOSS_LIMIT',`Today is ${usd(o.pnl)}. The limit is ${usd(-L.loss)}. This trips the breaker.`);return out(2,!tripped)}
+  const bid=o.mid*(1-o.spread/200),ask=o.mid*(1+o.spread/200),price=o.side==='BUY'?ask:bid,spread=(ask-bid)/((ask+bid)/2)*100; // same arithmetic as the Python gate, so a 10% setting can round to just above the limit
+  if(o.age>L.age)add(3,'STALE_QUOTE',`The quote is ${o.age} s old. The limit is ${L.age} s.`);
+  if(spread>L.spread)add(3,'WIDE_SPREAD',o.spread>L.spread?`The spread is ${o.spread}% of the mid. The limit is ${L.spread}%.`:`The spread rounds to just above the ${L.spread}% limit.`);
+  if(o.side==='SELL'&&!reduce)add(4,'LONG_ONLY_VIOLATION',`Selling ${o.qty} with only ${HELD.qty} held would open a short.`);
+  if(o.side==='BUY'){
+    const cost=o.qty*price,total=cost+HELD.qty*HELD.avg;
+    if(cost>L.order)add(5,'ORDER_NOTIONAL_LIMIT',`${usd(cost)} is above ${usd(L.order)}.`);
+    if(total>L.position)add(5,'POSITION_NOTIONAL_LIMIT',`You would hold ${usd(total)}. The limit is ${usd(L.position)}.`);
+    if(price<HELD.avg)add(5,'NO_AVERAGE_DOWN',`${usd(price)} is below your ${usd(HELD.avg)} average.`);
+  }
+  return out(5,hit&&!tripped);
+}
+
+/* ---- the ledger: append-only, chained, verified before every decision ---- */
+const GENESIS='0'.repeat(64),log=[];
+const canon=x=>JSON.stringify(x,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.entries(v).sort(([a],[b])=>a<b?-1:1)):v);
+const body=e=>({seq:e.seq,time:e.time,type:e.type,payload:e.payload,prev:e.prev});
+const append=(type,payload)=>{const e={seq:log.length+1,time:new Date().toISOString(),type,payload,prev:log.length?log.at(-1).hash:GENESIS};e.hash=sha256(canon(body(e)));log.push(e)};
+const firstBad=()=>{let prev=GENESIS;for(const e of log){if(e.prev!==prev||sha256(canon(body(e)))!==e.hash)return e.seq;prev=e.hash}return 0};
+const isTripped=()=>{const e=log.findLast(x=>x.type.startsWith('BREAKER'));return !!e&&e.type==='BREAKER_TRIPPED'};
+
+/* ---- controls ---- */
+const CTL=[['qty','Shares',1,100,1,v=>v],['mid','Mid price',40,60,.5,v=>usd(v)],['spread','Bid-ask spread',.2,15,.2,v=>v+'%'],['age','Quote age',0,60,1,v=>v+' s'],['pnl','Profit or loss today',-800,400,50,v=>usd(v)]];
+const BASE={side:'BUY',qty:20,mid:52,spread:.4,age:3,pnl:0,lag:false};
+const PRESETS=[['Clean order',{}],['Old quote',{age:45}],['Averaging down',{mid:46}],['Too big',{qty:90}],['Short sale',{side:'SELL',qty:60}],['Bad day',{pnl:-650}]];
+let order={...BASE};
+for(const [k,label,min,max,step] of CTL){
+  const l=el('label','ctl'),i=el('input'),o=el('output');l.htmlFor=i.id='c-'+k;o.id='o-'+k;o.htmlFor='c-'+k;
+  Object.assign(i,{type:'range',min,max,step});i.oninput=()=>{order[k]=+i.value;draw()};
+  l.append(el('span','',label),o,i);$('controls').append(l);
+}
+for(const [name,change] of PRESETS){const b=el('button','btn',name);b.type='button';b.onclick=()=>{order={...BASE,...change};draw()};b.dataset.set=JSON.stringify({...BASE,...change});$('presets').append(b)}
+$('buy').onclick=()=>{order.side='BUY';draw()};$('sell').onclick=()=>{order.side='SELL';draw()};
+$('lag').onchange=e=>{order.lag=e.target.checked;draw()};
+
+function draw(){
+  for(const [k,,,,,f] of CTL){$('c-'+k).value=order[k];$('o-'+k).textContent=f(order[k])}
+  $('buy').setAttribute('aria-pressed',order.side==='BUY');$('sell').setAttribute('aria-pressed',order.side==='SELL');$('lag').checked=order.lag;
+  for(const b of $('presets').children)b.setAttribute('aria-pressed',b.dataset.set===JSON.stringify(order));
+  const bad=firstBad(),tripped=isTripped(),r=evaluate(order,tripped);
+  const v=$('verdict');v.className='verdict '+(bad||r.found.length?'no':'ok');
+  v.textContent=bad?'Refused: the ledger was altered':r.found.length?'This order would be rejected':'This order would be approved';
+  $('steps').replaceChildren(...STEPS.map((name,i)=>{
+    const f=bad?[]:r.found.filter(x=>x.step===i),skip=bad||i>r.reached,li=el('li',skip?'skipd':f.length?'fail':'pass');
+    li.append(el('span','',skip?'–':f.length?'✕':'✓'),el('b','',name));
+    const passed=i===0&&tripped?'Tripped, but an order that only reduces a holding may pass':i===2&&order.pnl<=-L.loss?'Limit reached, but this order only reduces a holding':REST[i];
+    if(f.length)for(const x of f){const s=el('small');s.append(el('code','',x.code),' '+x.why);li.append(s)}else li.append(el('small','',skip?'Not reached':passed));
+    return li}));
+  $('reset').hidden=!tripped||!!bad;
+  $('submit').disabled=false;
+  $('state').textContent=bad?`Chain broken at entry ${bad}. The gate now refuses everything until the entry is repaired.`:`Chain verified, ${log.length} ${log.length===1?'entry':'entries'}.`;
+  $('state').style.color=bad?'var(--bad)':'var(--good)';
+  $('tamper').textContent=bad?'Repair entry 1':'Tamper with entry 1';
+  $('log').replaceChildren(...log.map(e=>{const li=el('li',bad===e.seq?'broken':'');li.append(el('b','',e.seq+' '+e.type),el('p','',say(e)),el('code','','prev '+e.prev.slice(0,16)+'…'),el('code','','hash '+e.hash.slice(0,16)+'…'));return li}));
+}
+const say=({payload:p})=>p.note||`${p.side} ${p.qty} DEMO`+(p.codes.length?`: ${p.codes.join(', ')}`:'');
+function submit(){
+  if(firstBad()){draw();return}
+  const r=evaluate(order,isTripped());
+  if(r.trip)append('BREAKER_TRIPPED',{note:'Daily loss limit reached'});
+  append(r.found.length?'RISK_REJECTED':'RISK_APPROVED',{side:order.side,qty:order.qty,mid:order.mid,spread:order.spread,age:order.age,codes:r.found.map(x=>x.code)});
+  draw();$('log').scrollLeft=$('log').scrollWidth;
+}
+$('submit').onclick=submit;
+let kept=null;
+$('tamper').onclick=()=>{if(kept){log[0].payload=kept;kept=null}else{kept=log[0].payload;log[0].payload={...kept,qty:2000}}draw();$('log').scrollLeft=0};
+$('doreset').onclick=()=>{
+  if($('word').value.trim()!=='CONFIRM_RESET'){$('word').focus();$('word').setAttribute('aria-invalid','true');return}
+  $('word').value='';$('word').removeAttribute('aria-invalid');append('BREAKER_RESET',{note:'Reset by hand'});draw();$('log').scrollLeft=$('log').scrollWidth;
+};
+/* ---- the portal's request checks, in the order server.py runs them ---- */
+const OK={Peer:'this computer',Request:'POST /api/desk/log',Host:'my-dashboard',Origin:'http://my-dashboard','Sec-Fetch-Site':'same-origin','Content-Type':'application/json','X-Arca-Token':'(correct)'};
+const FOES=[['My own dashboard',{},'I press a button on the real page. Every check passes.'],
+  ['A site in another tab',{Origin:'https://bad.example','Sec-Fetch-Site':'cross-site','Content-Type':'text/plain','X-Arca-Token':null},'A page I happen to have open submits a hidden form to my dashboard. This is cross-site request forgery.'],
+  ['DNS rebinding',{Host:'bad.example',Origin:'http://bad.example','X-Arca-Token':null},'An attacker points their own domain name at my computer, so the browser believes both are the same site.'],
+  ['Another device',{Peer:'a laptop on the same Wi-Fi'},'Someone on my network connects directly. The portal listens only to its own computer, and it checks the sender as well.'],
+  ['Through a proxy',{'X-Forwarded-For':'203.0.113.9'},'A tunnel or proxy on my computer passes on outside traffic, so the sender looks local.'],
+  ['A local script',{'Sec-Fetch-Site':null,'X-Arca-Token':'(a guess)'},'A program on my computer copies every header, but it does not have this session’s token.']];
+const CHECKS=[['Sender is this computer','Peer',v=>v===OK.Peer],['No proxy headers','X-Forwarded-For',v=>!v],['Host is the portal','Host',v=>v===OK.Host],['Action is one of four','Request',v=>v===OK.Request],['Origin is the portal','Origin',v=>v===OK.Origin],['Browser says same-origin','Sec-Fetch-Site',v=>!v||v==='same-origin'],['Body is declared as JSON','Content-Type',v=>v===OK['Content-Type']],['Session token matches','X-Arca-Token',v=>v===OK['X-Arca-Token']]];
+function attack(n){
+  const [,change,why]=FOES[n],q={...OK,...change},stop=CHECKS.findIndex(([,k,ok])=>!ok(q[k])),key=stop<0?'':CHECKS[stop][1];
+  [...$('foes').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===n));$('foesay').textContent=why;
+  $('wire').replaceChildren(...Object.entries(q).filter(([k,v])=>v||k===key).map(([k,v])=>el('span',k===key?'hit':'',`${k}: ${v||'(missing)'}`)));
+  $('wall').className='verdict '+(stop<0?'ok':'no');$('wall').textContent=stop<0?'Accepted':`Refused at check ${stop+1} of ${CHECKS.length}`;
+  $('checks').replaceChildren(...CHECKS.map(([name],i)=>{const skip=stop>=0&&i>stop,li=el('li',skip?'skipd':i===stop?'fail':'pass');li.append(el('span','',skip?'–':i===stop?'✕':'✓'),el('b','',name));return li}));
+}
+FOES.forEach(([name],i)=>{const b=el('button','btn',name);b.type='button';b.onclick=()=>attack(i);$('foes').append(b)});attack(1);
+
+/* ---- look-ahead demo: a driftless random walk, one rule, two clocks ---- */
+const BARS=120,MARKETS=200;let seed=20261225,markets=[];
+const rand=()=>{seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const bell=()=>Math.sqrt(-2*Math.log(1-rand()))*Math.cos(2*Math.PI*rand());
+const deal=()=>{markets=Array.from({length:MARKETS},()=>Array.from({length:BARS+1},bell))};
+const run=(moves,peek,cost)=>{let sum=0;const line=[0];for(let i=1;i<moves.length;i++){if(moves[peek?i:i-1]>0)sum+=moves[i]-cost;line.push(sum)}return line}; // peek reads bar i itself; fair reads the last finished bar
+function race(){
+  const cost=+$('cost').value,svg=$('race'),W=svg.clientWidth,H=svg.clientHeight,a=run(markets[0],true,cost),b=run(markets[0],false,cost);
+  if(!W)return;
+  const hi=Math.max(...a,...b,5),lo=Math.min(...a,...b,-5),x=i=>i/BARS*(W-8)+4,y=v=>30+(hi-v)/(hi-lo)*(H-60),path=l=>'M'+l.map((v,i)=>x(i).toFixed(1)+' '+y(v).toFixed(1)).join('L');
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const text=(X,Y,t,anchor)=>svgEl('text',{x:X,y:Y,fill:'#131b2b','text-anchor':anchor},t),mid=Math.round(BARS*.52);
+  svg.replaceChildren(svgEl('path',{d:`${path(a)}L${x(BARS)} ${y(0)}L${x(0)} ${y(0)}Z`,fill:'#fff3e2',opacity:.55}),svgEl('path',{d:`M4 ${y(0)}H${W-4}`,stroke:'#131b2b','stroke-width':1,'stroke-dasharray':'3 5'}),
+    svgEl('path',{d:path(a),fill:'none',stroke:'#9c2232','stroke-width':4,'stroke-linejoin':'round'}),svgEl('path',{d:path(b),fill:'none',stroke:'#131b2b','stroke-width':3,'stroke-linejoin':'round'}),
+    text(x(mid)-14,y(a[mid])-10,'Can peek','end'),text(W-4,Math.min(H-8,Math.max(y(b.at(-1)),y(0))+26),'Finished bars only','end'));
+  const wins=p=>markets.filter(m=>run(m,p,cost).at(-1)>0).length;
+  $('peekwin').textContent=wins(true);$('fairwin').textContent=wins(false);$('costsay').textContent=cost.toFixed(2)+' of a typical bar';
+  $('racesay').textContent='Running profit in one of the 200 markets. The prices are made up in your browser, not Arca results. Arca’s replay hands a rule only finished bars.';
+}
+$('cost').oninput=race;$('again').onclick=()=>{deal();race()};deal();const raceSize=new ResizeObserver(race);raceSize.observe($('race'));
+
+submit();order={...BASE,age:45};submit();order={...BASE,mid:46};draw();
+}
+</script>
+</body>
+</html>
