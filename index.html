@@ -399,15 +399,15 @@ footer p{max-width:66ch}
     <p class="lede">Hospitality, sales, operations and tech support, in South Florida, New York and Alexandria.</p></div>
     <ul class="jobs">
       <li><h3>Executive Board Member</h3><p><b>Association for Information Systems, FIU Chapter</b></p></li>
-      <li><h3>Lead Server and Client Relations Specialist</h3><p><b>INK Entertainment Group</b><br>Amal, in Coconut Grove and Las Olas.</p></li>
-      <li><h3>Former Restaurant Manager</h3><p><b>Il Cantuccio, New York City</b><br>Managed a team of eight and launched the second location.</p></li>
-      <li><h3>Former #1 Sales Representative</h3><p><b>Maxsip Telecom, New York City, 2021</b></p></li>
-      <li><h3>Former Information Technology Specialist (Volunteer)</h3><p><b>Bibliotheca Alexandrina, Alexandria, Egypt</b><br>Technical troubleshooting and digital literacy help in several languages.</p></li>
+      <li><h3>Lead Server and Client Relations Specialist</h3><p><b>INK Entertainment Group</b><br>Amal, in Coconut Grove and Las Olas. I serve 45+ guests a shift, train new staff on service, POS and reservations, and am named in 200+ positive guest reviews.</p></li>
+      <li><h3>Former Restaurant Manager</h3><p><b>Il Cantuccio, New York City</b><br>Went from cashier to running the full operation within six months. Managed a team of eight, then launched the second location and ran it for a year.</p></li>
+      <li><h3>Former #1 Sales Representative</h3><p><b>Maxsip Telecom, New York City, 2021</b><br>First of 10 reps across multiple offices.</p></li>
+      <li><h3>Former Information Technology Specialist (Volunteer)</h3><p><b>Bibliotheca Alexandrina, Alexandria, Egypt</b><br>Fixed computer and network issues for library users, and taught computer and internet safety classes in English and Arabic.</p></li>
     </ul>
     <div class="study">
       <div><h3>B.S. in Cybersecurity and Information Assurance</h3><p>Western Governors University, expected April 2027. Previously studied civil engineering.</p></div>
       <div><h3>CompTIA A+</h3><p>Certified in hardware, operating systems, networking and support.</p></div>
-      <div><h3>Four languages</h3><p>English, <span lang="ar" dir="rtl">العربية</span>, <span lang="fr">français</span>, <span lang="es">español</span>.</p></div>
+      <div><h3>Three languages</h3><p>English, <span lang="ar" dir="rtl">العربية</span>, <span lang="es">español</span>.</p></div>
     </div>
   </div>
 </section>
@@ -427,10 +427,9 @@ footer p{max-width:66ch}
 {
 const $=id=>document.getElementById(id), el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
 
-/* ---- one line, four languages ---- */
+/* ---- one line, three languages ---- */
 const LINES=[['English','en','I build systems, secure them, and explain them clearly.'],
   ['Español','es','Construyo sistemas, los protejo y los explico con claridad.'],
-  ['Français','fr','Je conçois des systèmes, je les sécurise et je les explique clairement.'],
   ['العربية','ar','أبني الأنظمة، وأؤمّنها، وأشرحها بوضوح.']];
 for(const [label,lang,text] of LINES){
   const b=el('button','',label);b.type='button';b.lang=lang;b.setAttribute('aria-pressed',lang==='en');
