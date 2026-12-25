@@ -153,6 +153,8 @@ h1{font-size:clamp(41px,7vw,96px);max-width:12.5ch;font-weight:780}
 /* method */
 .day{background:var(--apricot);color:var(--ink)}
 .day :focus-visible,.sand :focus-visible{outline-color:var(--ink)}
+.found{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:26px 36px}
+.found li{border-top:2px solid var(--ink);padding-top:14px}.found p{margin-top:7px}
 .path{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:46px;gap:0}
 .path li{padding:18px 20px 4px 0;border-top:4px solid var(--ink);position:relative}
 .path li::before{content:"";position:absolute;top:-11px;left:0;width:18px;height:18px;border-radius:50%;background:var(--ink)}
@@ -334,6 +336,7 @@ footer p{max-width:66ch}
         <p>It knows that an index fund on a sealed day reveals the index too, and it rejects a symbol it cannot read. <a href="https://github.com/Moescodez/arca/blob/main/src/data_acquisition/protected.py">Read the code</a></p>
       </article>
     </div>
+    <p class="note"><b>Built with</b> Python, pandas, NumPy, FastAPI, pytest, Ruff, JavaScript, Pine Script, Ollama, the Model Context Protocol and GitHub Actions.</p>
     <p class="note">The <a href="https://github.com/Moescodez/arca">public Arca repository</a> is a curated snapshot from December 2026. The risk gate and some newer work are still in the private repository.</p>
   </div>
 </section>
@@ -353,6 +356,15 @@ footer p{max-width:66ch}
         <p class="note" id="racesay" style="color:inherit"></p>
       </div>
     </div>
+    <h3 style="font-size:clamp(24px,2.4vw,31px);margin-top:clamp(48px,6vw,80px)">What it has found so far</h3>
+    <ul class="found">
+      <li><h3>No easy winners</h3><p>Of 931 registered experiments, no strategy has cleared every check yet. Arca places no live trades.</p></li>
+      <li><h3>A silent bug</h3><p>My signal code skipped one time slot a day. I kept the old version on record, wrote a corrected one and reran the affected studies.</p></li>
+      <li><h3>13 of 13</h3><p>I planted 13 bugs in copies of the trade simulator. The tests caught every one, alongside 16,000 random checks.</p></li>
+      <li><h3>Flaws in the simulator</h3><p>A separate reference model exposed cases where the first version handled order fills wrongly. New research uses a corrected version.</p></li>
+      <li><h3>80 corrections</h3><p>Each one is a new ledger entry. The original stays where it was.</p></li>
+    </ul>
+    <h3 style="font-size:clamp(24px,2.4vw,31px);margin-top:clamp(48px,6vw,80px)">How a study runs</h3>
     <ol class="path">
       <li><h3>Write it down</h3><p>State the idea and why it should work. Check the list of dead ends.</p></li>
       <li><h3>Freeze the rules</h3><p>Hash the specification and register the trial before the price data is opened.</p></li>
